@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="Authenticator.csproj" Id="db9cd6d7-fb8b-4e91-8e4d-ad768302d72f">
+    <Platform Project="x64" />
+  </Project>
+</Solution>
