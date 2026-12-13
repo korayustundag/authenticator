@@ -1,0 +1,34 @@
+<Window x:Class="Authenticator.MainWindow"
+        x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="clr-namespace:Authenticator.Controls"
+        mc:Ignorable="d"
+        Title="Authenticator" Height="660" Width="380" ResizeMode="CanMinimize" WindowStartupLocation="Manual" SourceInitialized="Window_SourceInitialized"
+        Icon="/logo1.ico"
+        Background="{StaticResource WindowBrush}"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+    <Grid>
+        <ContentControl x:Name="ViewHost" Focusable="False" />
+
+        <ProgressBar x:Name="BusyIndicator" Height="3" VerticalAlignment="Top" BorderThickness="0"
+                     Background="Transparent" Foreground="{StaticResource AccentBrush}" Visibility="Collapsed" />
+
+        <Border x:Name="Toast" Style="{StaticResource CardStyle}" Padding="14,9" Margin="16,0,16,76"
+                HorizontalAlignment="Center" VerticalAlignment="Bottom" IsHitTestVisible="False" Visibility="Collapsed">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.2" />
+            </Border.Effect>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE73E;" Style="{StaticResource IconTextStyle}" FontSize="13" Foreground="{StaticResource SuccessBrush}" />
+                <TextBlock x:Name="ToastText" Margin="9,0,0,0" FontSize="13" Foreground="{StaticResource TextBrush}" />
+            </StackPanel>
+        </Border>
+
+        <controls:DialogOverlay x:Name="Dialog" />
+    </Grid>
+</Window>
