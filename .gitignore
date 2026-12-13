@@ -1,0 +1,46 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+*.log
+*.binlog
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code and Rider
+.vscode/
+.idea/
+
+# Test and profiling results
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+*.psess
+*.vsp
+*.vspx
+
+# NuGet
+packages/
+*.nupkg
+
+# Signing keys and certificates
+*.pfx
+*.snk
+
+# Vaults and exported accounts, which contain secret keys
+vault.dat
+vault.dat.tmp
+vault-*.old
+*.authbackup
+*.authbackup.tmp
+Authenticator-*.txt
+Authenticator-*.txt.tmp
+
+# Windows
+Thumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
