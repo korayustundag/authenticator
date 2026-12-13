@@ -1,0 +1,60 @@
+﻿<UserControl x:Class="Authenticator.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Style="{StaticResource HeaderBarStyle}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="&#xE72B;" IsCancel="True" Style="{StaticResource IconButtonStyle}" ToolTip="Back" AutomationProperties.Name="Back" Click="BackButton_Click" />
+                <TextBlock Text="Settings" Style="{StaticResource TitleTextStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="16,14,16,16">
+                <TextBlock Text="Security" Style="{StaticResource SectionTextStyle}" />
+                <Border Style="{StaticResource CardStyle}" Padding="0">
+                    <StackPanel>
+                        <StackPanel Margin="14,2,14,14">
+                            <Label Content="_Lock after inactivity" Target="{Binding ElementName=AutoLockInput}" Style="{StaticResource FieldLabelStyle}" />
+                            <ComboBox x:Name="AutoLockInput" SelectionChanged="AutoLockInput_SelectionChanged" />
+                            <CheckBox x:Name="LockWithWindowsCheckBox" Content="Lock when Windows is locked or sleeps" Margin="0,14,0,0" Click="CheckBox_Click" />
+                            <CheckBox x:Name="ClearClipboardCheckBox" Content="Clear copied codes after 30 seconds" Margin="0,12,0,0" Click="CheckBox_Click" />
+                        </StackPanel>
+                        <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" />
+                        <Button Content="Change master password" Style="{StaticResource RowButtonStyle}" Click="ChangePasswordButton_Click" />
+                        <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" />
+                        <Button x:Name="PinButton" Style="{StaticResource RowButtonStyle}" Click="PinButton_Click" />
+                        <StackPanel x:Name="RemovePinPanel">
+                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" />
+                            <Button Content="Remove PIN" Style="{StaticResource RowButtonStyle}" Click="RemovePinButton_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Window" Style="{StaticResource SectionTextStyle}" Margin="2,18,0,6" />
+                <Border Style="{StaticResource CardStyle}" Padding="14">
+                    <CheckBox x:Name="AlwaysOnTopCheckBox" Content="Always on top" Click="AlwaysOnTopCheckBox_Click" />
+                </Border>
+
+                <TextBlock Text="Backup and transfer" Style="{StaticResource SectionTextStyle}" Margin="2,18,0,6" />
+                <Border Style="{StaticResource CardStyle}" Padding="0">
+                    <StackPanel>
+                        <Button Content="Import accounts" Style="{StaticResource RowButtonStyle}" Click="ImportButton_Click" />
+                        <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" />
+                        <Button x:Name="ExportButton" Content="Export accounts" Style="{StaticResource RowButtonStyle}" Click="ExportButton_Click" />
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="The vault can only be opened with this Windows account. Keep an encrypted export in a safe place."
+                           Style="{StaticResource BodyTextStyle}" FontSize="12" LineHeight="17" Margin="2,8,2,0" />
+
+                <TextBlock Text="About" Style="{StaticResource SectionTextStyle}" Margin="2,18,0,6" />
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock x:Name="VersionText" FontSize="13" Foreground="{StaticResource TextBrush}" />
+                        <TextBlock x:Name="CopyrightText" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,3,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

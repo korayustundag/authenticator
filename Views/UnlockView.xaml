@@ -1,0 +1,26 @@
+﻿<UserControl x:Class="Authenticator.Views.UnlockView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helpers="clr-namespace:Authenticator.Helpers"
+             Loaded="UserControl_Loaded">
+    <Grid Margin="24,0">
+        <StackPanel VerticalAlignment="Center" Margin="0,0,0,40">
+            <Image Source="{x:Static helpers:AppLogo.Large}" Width="72" Height="72" RenderOptions.BitmapScalingMode="HighQuality" />
+            <TextBlock Text="Authenticator" Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Center" Margin="0,14,0,0" />
+            <TextBlock Text="Your vault is locked." Style="{StaticResource BodyTextStyle}" TextAlignment="Center" Margin="0,4,0,16" />
+
+            <Border Style="{StaticResource CardStyle}" Padding="16,4,16,16">
+                <StackPanel>
+                    <Label Content="_Master password" Target="{Binding ElementName=PasswordInput}" Style="{StaticResource FieldLabelStyle}" />
+                    <PasswordBox x:Name="PasswordInput" KeyUp="PasswordInput_KeyChanged" GotKeyboardFocus="PasswordInput_GotKeyboardFocus" />
+                    <TextBlock x:Name="CapsLockText" Text="Caps Lock is on." Style="{StaticResource WarningTextStyle}" Margin="0,6,0,0" Visibility="Collapsed" />
+                    <TextBlock x:Name="ErrorText" Text="" Style="{StaticResource ErrorTextStyle}" Margin="0,8,0,0" />
+                    <Button Content="Unlock" IsDefault="True" Style="{StaticResource PrimaryButtonStyle}" Margin="0,16,0,0" Click="UnlockButton_Click" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <Button Content="Can't open this vault?" Style="{StaticResource LinkButtonStyle}"
+                HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,14" Click="StartOverButton_Click" />
+    </Grid>
+</UserControl>

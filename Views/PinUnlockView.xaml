@@ -1,0 +1,25 @@
+﻿<UserControl x:Class="Authenticator.Views.PinUnlockView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Authenticator.Controls"
+             xmlns:helpers="clr-namespace:Authenticator.Helpers"
+             Loaded="UserControl_Loaded">
+    <Grid Margin="24,0">
+        <StackPanel VerticalAlignment="Center" Margin="0,0,0,40">
+            <Image Source="{x:Static helpers:AppLogo.Large}" Width="72" Height="72" RenderOptions.BitmapScalingMode="HighQuality" />
+            <TextBlock Text="Authenticator" Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Center" Margin="0,14,0,0" />
+            <TextBlock x:Name="PromptText" Style="{StaticResource BodyTextStyle}" TextAlignment="Center" Margin="0,4,0,16" />
+
+            <Border Style="{StaticResource CardStyle}" Padding="16">
+                <StackPanel>
+                    <PasswordBox x:Name="PinInput" Width="140" Height="44" FontSize="22" HorizontalContentAlignment="Center"
+                                 AutomationProperties.Name="PIN" controls:DigitFilter.IsEnabled="True" PasswordChanged="PinInput_PasswordChanged" />
+                    <TextBlock x:Name="ErrorText" Text="" Style="{StaticResource ErrorTextStyle}" TextAlignment="Center" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <Button Content="Use master password" Style="{StaticResource LinkButtonStyle}"
+                HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,14" Click="MasterPasswordButton_Click" />
+    </Grid>
+</UserControl>
